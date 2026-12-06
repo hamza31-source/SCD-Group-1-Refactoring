@@ -1,3 +1,87 @@
+"""Gilded Rose inventory: each item kind has an ItemUpdater strategy.
+
+See docs/design-model.png for the class diagram.
+"""
+AGED_BRIE = "Aged Brie"
+BACKSTAGE_PASSES = "Backstage passes to a TAFKAL80ETC concert"
+SULFURAS = "Sulfuras, Hand of Ragnaros"
+MAX_QUALITY = 50
+MIN_QUALITY = 0
+BACKSTAGE_DOUBLE_BELOW = 11
+BACKSTAGE_TRIPLE_BELOW = 6
+
+
+def increase_quality(item):
+    if item.quality < MAX_QUALITY:
+        item.quality = item.quality + 1
+
+
+def decrease_quality(item):
+    if item.quality > MIN_QUALITY:
+        item.quality = item.quality - 1
+
+
+class ItemUpdater:
+    def update(self, item):
+        self.update_quality(item)
+        self.update_sell_in(item)
+        if item.sell_in < 0:
+            self.update_expired_quality(item)
+
+    def update_quality(self, item):
+        decrease_quality(item)
+
+    def update_sell_in(self, item):
+        item.sell_in = item.sell_in - 1
+
+    def update_expired_quality(self, item):
+        decrease_quality(item)
+
+
+class AgedBrieUpdater(ItemUpdater):
+    def update_quality(self, item):
+        increase_quality(item)
+
+    def update_expired_quality(self, item):
+        increase_quality(item)
+
+
+class BackstagePassUpdater(ItemUpdater):
+    def update_quality(self, item):
+        increase_quality(item)
+        if item.sell_in < BACKSTAGE_DOUBLE_BELOW:
+            increase_quality(item)
+        if item.sell_in < BACKSTAGE_TRIPLE_BELOW:
+            increase_quality(item)
+
+    def update_expired_quality(self, item):
+        item.quality = 0
+
+
+class SulfurasUpdater(ItemUpdater):
+    def update_quality(self, item):
+        pass
+
+    def update_sell_in(self, item):
+        pass
+
+    def update_expired_quality(self, item):
+        pass
+
+
+UPDATERS_BY_NAME = {
+    AGED_BRIE: AgedBrieUpdater,
+    BACKSTAGE_PASSES: BackstagePassUpdater,
+    SULFURAS: SulfurasUpdater,
+}
+
+
+class ItemUpdaterFactory:
+    @staticmethod
+    def for_item(item):
+        return UPDATERS_BY_NAME.get(item.name, ItemUpdater)()
+
+
 class GildedRose:
 
     def __init__(self, items):
@@ -5,33 +89,7 @@ class GildedRose:
 
     def update_quality(self):
         for item in self.items:
-            if item.name != "Aged Brie" and item.name != "Backstage passes to a TAFKAL80ETC concert":
-                if item.quality > 0:
-                    if item.name != "Sulfuras, Hand of Ragnaros":
-                        item.quality = item.quality - 1
-            else:
-                if item.quality < 50:
-                    item.quality = item.quality + 1
-                    if item.name == "Backstage passes to a TAFKAL80ETC concert":
-                        if item.sell_in < 11:
-                            if item.quality < 50:
-                                item.quality = item.quality + 1
-                        if item.sell_in < 6:
-                            if item.quality < 50:
-                                item.quality = item.quality + 1
-            if item.name != "Sulfuras, Hand of Ragnaros":
-                item.sell_in = item.sell_in - 1
-            if item.sell_in < 0:
-                if item.name != "Aged Brie":
-                    if item.name != "Backstage passes to a TAFKAL80ETC concert":
-                        if item.quality > 0:
-                            if item.name != "Sulfuras, Hand of Ragnaros":
-                                item.quality = item.quality - 1
-                    else:
-                        item.quality = item.quality - item.quality
-                else:
-                    if item.quality < 50:
-                        item.quality = item.quality + 1
+            ItemUpdaterFactory.for_item(item).update(item)
 
 
 class Item:
