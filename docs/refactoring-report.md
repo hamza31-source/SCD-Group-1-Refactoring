@@ -5,7 +5,8 @@ Written for: the course instructor and group members.
 ## 1. Repository and team
 
 - Repository: https://github.com/hamza31-source/SCD-Group-1-Refactoring
-- Release: `v1.0.0` (see the Changelog in README.md)
+- Release: [v1.0.0](https://github.com/hamza31-source/SCD-Group-1-Refactoring/releases/tag/v1.0.0) (see the Changelog in README.md)
+- Release PR: [#7](https://github.com/hamza31-source/SCD-Group-1-Refactoring/pull/7) (develop into main)
 
 | Member            | Roll number    | Contribution |
 |-------------------|----------------|--------------|
@@ -24,13 +25,13 @@ Full analysis: [baseline-analysis.md](baseline-analysis.md). Before and after de
 
 | Smell                      | Technique                                 | Branch                      | PR link | Commit(s)                                      |
 |----------------------------|-------------------------------------------|-----------------------------|---------|------------------------------------------------|
-| Magic strings              | Replace Magic Number with Constant        | `refactor/constants`        | TBD     | `60bc0d0`                                      |
-| Magic numbers              | Replace Magic Number with Constant        | `refactor/constants`        | TBD     | `d18f07e`                                      |
-| Duplicated quality logic   | Extract Method                            | `refactor/extract-quality`  | TBD     | `8679ff5`, `8d40b66`                           |
-| Long Method (sell-in)      | Extract Method                            | `refactor/extract-sell-in`  | TBD     | `fc85653`, `0bfe0fe`                           |
-| Nested conditionals        | Decompose Conditional (guard clauses)     | `refactor/guard-clauses`    | TBD     | `da85fcd`, `cc7eb26`, `8e136a6`                |
-| Switch on item name        | Replace Conditional with Polymorphism     | `refactor/polymorphism`     | TBD     | `cbce8f9`, `15cf548`                           |
-| Factory if-chain           | Replace Conditional with Lookup Table     | `refactor/polymorphism`     | TBD     | `39500fc`                                          |
+| Magic strings              | Replace Magic Number with Constant        | `refactor/constants`        | [#1](https://github.com/hamza31-source/SCD-Group-1-Refactoring/pull/1) | `60bc0d0`                                      |
+| Magic numbers              | Replace Magic Number with Constant        | `refactor/constants`        | [#1](https://github.com/hamza31-source/SCD-Group-1-Refactoring/pull/1) | `d18f07e`                                      |
+| Duplicated quality logic   | Extract Method                            | `refactor/extract-quality`  | [#2](https://github.com/hamza31-source/SCD-Group-1-Refactoring/pull/2) | `8679ff5`, `8d40b66`                           |
+| Long Method (sell-in)      | Extract Method                            | `refactor/extract-sell-in`  | [#3](https://github.com/hamza31-source/SCD-Group-1-Refactoring/pull/3) | `fc85653`, `0bfe0fe`                           |
+| Nested conditionals        | Decompose Conditional (guard clauses)     | `refactor/guard-clauses`    | [#4](https://github.com/hamza31-source/SCD-Group-1-Refactoring/pull/4) | `da85fcd`, `cc7eb26`, `8e136a6`                |
+| Switch on item name        | Replace Conditional with Polymorphism     | `refactor/polymorphism`     | [#5](https://github.com/hamza31-source/SCD-Group-1-Refactoring/pull/5) | `cbce8f9`, `15cf548`                           |
+| Factory if-chain           | Replace Conditional with Lookup Table     | `refactor/polymorphism`     | [#5](https://github.com/hamza31-source/SCD-Group-1-Refactoring/pull/5) | `39500fc`                                          |
 
 Total: 12 refactoring commits across 5 branches (the group requirement is at least 12). The documentation commits are on `docs/changelog-and-report`.
 
